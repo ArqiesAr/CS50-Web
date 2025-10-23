@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}Create Short URL{% endblock %}
+     
+
+{% block body %}
+      <div class="page-center">
+          <div class="container">
+        <div class="update url-form">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input class="form-control" type="text" id="name" name="name" placeholder="Name" required>
+                <label for="url">Enter URL to shorten:</label>
+                <input class="form-control" type="url" id="url" name="url" placeholder="https://example.com" required>
+            
+            </div>
+            <button id="shorten" type="submit" class="btn btn-primary">Shorten</button>
+        </div>
+
+        <a href="{% url 'logout' %}">logout</a>
+
+
+        <div class="urls-list">
+            <h2>Shortened URLs</h2>
+            <ul id="urllist">
+            </ul>
+        </div>
+    </div>
+     </div>
+{% endblock %}
+    

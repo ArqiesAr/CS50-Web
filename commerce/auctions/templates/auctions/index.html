@@ -1,0 +1,22 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Active Listings {{ Category }}</h2>
+
+    {% for item in auctions %}
+    
+        <div class="listing">
+            <img class="listingimage" src="{{ item.imageUrl }}">
+            <div class="containerListing">
+                <div>Name: {{ item.name }}</div>
+                <div>Description: {{ item.description }} </div>
+                {% if item.category %}
+                <a href="{% url 'categorieslist' item.category.name %}">Category: {{ item.category.name }}</a>
+                {% endif %}
+                <div>Price: ${{item.top_bid.price}}</div>
+                <a class="linkauction btn btn-primary" href="{% url 'listing' item.id %}">Contine to listing</a>
+            </div>
+        </div>
+
+    {% endfor %}
+{% endblock %}

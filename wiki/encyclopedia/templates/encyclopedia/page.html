@@ -1,0 +1,14 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Encyclopedia
+{% endblock %}
+
+{% block body %}
+<form class="form-newpage" method="GET" action="{% url 'editpage' %}">
+    <div></div>
+    <button class="button btn btn-primary" name="page" value="{{ title }}" type="submit">Edit Page</button>
+</form>{% autoescape off %}
+{{ html }}
+{% endautoescape %}
+{% endblock %}

@@ -1,0 +1,61 @@
+body {
+    padding: 10px;
+}
+
+.p-8 {
+    padding: 12px;
+}
+
+.categoryselect {
+    width: 200px;
+}
+
+.listing {
+    border: 2px;
+    border-style: solid;
+    border-color: black;
+    margin: 4px;
+    padding: 4px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.commentborder {
+    border: 2px;
+    border-style: solid;
+    border-color: black;
+    margin: 4px;
+    padding: 4px;
+}
+
+.listingimage {
+    width: 200px;
+    height: 200px;
+}
+
+.listingimage2 {
+    width: 400px;
+    height: 400px;
+}
+
+.containerListing{
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    margin-left: 12px;
+}
+
+.containerListing2{
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    margin-left: 12px;
+    align-items: flex-start;
+    font-size: large;
+    justify-content: center;
+    align-content: center;
+}
+
+.linkauction {
+    justify-self:flex-end;
+}

@@ -1,0 +1,70 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Page for listing</h2>
+ 
+    {% if varHTML == "bid-won" %}
+        <h2>You have won this bid!</h2>
+    {% endif %}
+
+    <div class="listing">
+        <img class="listingimage2" src="{{ item.imageUrl }}">
+        <div class="containerListing2">
+            <div>Name: {{ item.name }}</div>
+            <div>Description: {{ item.description }} </div>
+            {% if item.category %}
+            <a href="{% url 'categorieslist' item.category.name %}">Category: {{ item.category.name }}</a>
+            {% endif %}
+            <div>Current Bid: ${{item.top_bid.price}}</div>
+
+            {% if user.is_authenticated and varHTML != "close-btn" and item.is_active == True%}
+            <form method="post">
+            {% csrf_token %}
+            <div style="display:flex;">
+                <input class="form-control p-8" type="number" required name="newbid" min="{{item.top_bid.price}}" placeholder="Place bid">
+                <button type="submit" style="margin-left: 10px;" class="btn btn-primary">Place</button>
+            </div>
+            </form>
+            {% endif %}
+
+            {% if varHTML == "close-btn" %}
+            <form method="post">
+            {% csrf_token %}
+            <div style="display:flex;">
+                <input type="text" style="visibility:hidden;" value="close" name="close">
+                <button type="submit" style="margin-left: 10px;" class="btn btn-danger">Close Listing</button>
+            </div>
+            </form>
+            {% endif %}
+
+            {% if varHTML == "watchlist" %}
+            <form method="post">
+                {% csrf_token %}
+                <div style="display:flex;">
+                    <input type="text" style="visibility:hidden;" value="watchlist" name="watchlist">
+                    <button type="submit" style="margin-left: 10px;" class="btn btn-danger">Add to watchlist</button>
+                </div>
+                </form>
+            {% endif %}
+
+        </div>
+    </div>
+
+    {% if user.is_authenticated %}
+    <form method="post">
+    {% csrf_token %}
+    <div style="display:flex;">
+        <input class="form-control p-8" type="text" required name="comment" placeholder="Write a comment">
+        <button type="submit" style="margin-left: 10px;" class="btn btn-primary">Comment</button>
+    </div>
+    </form>
+    {% endif %}
+
+    {% for comment in comments %}
+    <div class="commentborder">
+        <div> {{ comment.content }}</div>
+        <div class="btn btn-primary">Author: {{ comment.author.username }}</div>
+    </div>
+    {% endfor %}
+ 
+{% endblock %}

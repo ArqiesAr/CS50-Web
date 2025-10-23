@@ -1,0 +1,21 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+
+<div class="homepage">
+{% if user.is_authenticated %}
+ <form method="POST" class="form" action="{% url 'newPost' %}">
+    {% csrf_token %}
+      <div class="mb-3 formdiv">
+        <label class="form-label">New Post</label>
+        <textarea class="form-control no-resize" maxlength="300" id="posttext" name="posttext" rows="3"></textarea>
+        <button class="btn btn-primary w-32" name="post" id="post" type="submit">Create Post</button>
+      </div>
+ </form>
+{% endif %}
+
+{% include "network/posts.html" %}
+
+
+
+{% endblock %}

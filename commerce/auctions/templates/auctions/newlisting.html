@@ -1,0 +1,26 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Add New Listings</h2>
+    {% if user.is_authenticated %}
+        <form method="post">
+            {% csrf_token %}
+            <input class="form-control p-8" type="text" required name="title" placeholder="Write Title here">
+            <input class="form-control p-8" type="text" required name="description" placeholder="Describe your product!">
+            <input class="form-control p-8" type="text" name="url" placeholder="URL of thumbnail">
+            <input class="form-control p-8" type="number" required name="startbid" placeholder="Starting bid">
+            <div>Select a Category:</div>
+            <select name="category" class="categoryselect" required>
+                <option value="None">None</option>
+                {% for category in catego  %}
+                <option value="{{ category }}">{{ category }}</option>
+                {% endfor %}
+            </select> 
+            <div></div>
+            <button type="submit">Submit</button>
+        </form>
+
+    {% else %}
+        <h1>Error: user not authenticated</h1>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,34 @@
+<div id="Posts">
+    {% for post in posts %}
+    <div class="POST">
+      
+      <div class="content"> {{ post.content }} </div>
+      <div class="bottombar">
+        <a class="author" href="{% url 'userprofile' post.author %}"> {{ post.author }} </a>
+        <div class="like-button" data-postid="{{ post.id }}"> &#10084; {{ post.likedby.count }} </div>
+        <div class="creation"> {{ post.creation_time }}</div>
+        {% if user == post.author %}
+          <a href="{% url 'edit' post.id %}" class="editbutton">Edit Post</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="pagination">
+    <span class="step-links">
+        {% if posts.has_previous %}
+            <a class="pagelink" href="?page=1">&laquo; first</a>
+            <a class="pagelink" href="?page={{ posts.previous_page_number }}">previous</a>
+        {% endif %}
+  
+        <span class="current">
+            Page {{ posts.number }} of {{ posts.paginator.num_pages }}.
+        </span>
+  
+        {% if posts.has_next %}
+            <a class="pagelink" href="?page={{ posts.next_page_number }}">next</a>
+            <a class="pagelink" href="?page={{ posts.paginator.num_pages }}">last &raquo;</a>
+        {% endif %}
+    </span>
+  </div>

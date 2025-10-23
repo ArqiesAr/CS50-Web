@@ -1,0 +1,59 @@
+textarea {
+    min-height: 400px;
+}
+
+.emaillist {
+    border: 4px;
+    border-style: solid;
+    padding: 4px;
+    margin: 4px
+}
+
+.emailborder {
+    border: 4px;
+    border-style: solid;
+    padding: 4px;
+    margin: 4px
+}
+
+
+.emaillist-read {
+    background-color: rgba(190, 188, 189, 0.66);
+}
+
+.timestamp {
+    font-size: xx-small;
+}
+
+.sender {
+    font-weight: 800;
+}
+
+.subject {
+    max-width: 400px;
+    max-height: 200px;
+}
+
+.ev-sender {
+    font-weight: 800;
+    justify-self: center;
+    text-align: center;
+    align-self: center;
+    margin: 2px;
+}
+
+.ev-timestamp {
+    font-weight: 100;
+    justify-self: center;
+    text-align: center;
+    align-self: center;
+    margin: 6px;
+}
+
+.btn {
+    margin: 4px;
+}
+
+.ev-header {
+    display: flex;
+}

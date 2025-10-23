@@ -1,0 +1,23 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+
+<div class="userprofile">
+    <div class="card">
+        <div class="head"> {{ requser.username }}</div>
+        <div class="content">
+            <div> Following: {{ requser.follows.count }}</div>
+            <br />
+            <div class="followers-container"> Followers:&nbsp;<div id="followers"> {{ requser.following.count }}</div></div>
+            <br />
+            {% if requser != selfuser %}
+            <button class="button" data-username="{{ requser.username }}" id="follow">Unfollow</button>
+            {% endif %}
+        </div>
+      </div>
+      {% include "network/posts.html" %}
+</div>
+
+
+
+{% endblock %}

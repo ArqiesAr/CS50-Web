@@ -1,0 +1,17 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Encyclopedia
+{% endblock %}
+
+{% block body %}
+{{ errorinsert | safe}}
+<form class="form-newpage" method="POST">
+    {% csrf_token %}
+    <input class="title-box" type="text" name="t" placeholder="Title">
+    <textarea name="minput" class="markdown-box" name="m" cols="50" rows="10"></textarea>
+    <button class="button btn btn-primary" type="submit">Submit</button>
+</form>
+
+
+{% endblock %}
